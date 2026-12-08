@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: chinook
+    tables:
+      - name: Invoice
+      - name: InvoiceLine
+
+models:
+  - name: stg_invoice
+    columns:
+      - name: invoice_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+  - name: stg_invoice_line
+    columns:
+      - name: invoice_line_id
+        tests:
+          - not_null
+          - unique
+      - name: invoice_id
+        tests:
+          - not_null
+      - name: quantity
+        tests:
+          - not_null
